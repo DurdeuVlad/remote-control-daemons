@@ -1,0 +1,20 @@
+# Logs
+*.log
+/var/log/
+
+# Environment and sensitive data
+.env
+.env.*
+*.pem
+*.key
+*.token
+*.credentials.json
+
+# Python / Cache
+__pycache__/
+*.py[cod]
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
