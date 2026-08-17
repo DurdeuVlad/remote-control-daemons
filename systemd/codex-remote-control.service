@@ -1,0 +1,19 @@
+[Unit]
+Description=Codex Remote Control Background Daemon
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/workspace
+ExecStartPre=/bin/bash -c 'until curl -s --connect-timeout 2 https://auth.codex.com > /dev/null 2>&1 || curl -s --connect-timeout 2 https://api.openai.com > /dev/null 2>&1 || curl -s --connect-timeout 2 https://1.1.1.1 > /dev/null 2>&1; do sleep 2; done'
+ExecStart=/bin/bash -c '/root/.codex/packages/standalone/current/codex remote-control start && while pgrep -f "codex app-server --remote-control" > /dev/null 2>&1; do sleep 5; done'
+ExecStop=/root/.codex/packages/standalone/current/codex remote-control stop
+Restart=always
+RestartSec=5
+Environment=PATH=/root/.codex/packages/standalone/current:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target

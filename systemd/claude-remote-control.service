@@ -1,0 +1,18 @@
+[Unit]
+Description=Claude Code Remote Control Environment Daemon
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/workspace
+ExecStartPre=/bin/bash -c 'until curl -s --connect-timeout 2 https://api.anthropic.com > /dev/null 2>&1; do sleep 2; done'
+ExecStart=/bin/bash -c 'echo y | /root/.local/bin/claude rc --name home-server-1 --permission-mode auto'
+Restart=always
+RestartSec=5
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target
